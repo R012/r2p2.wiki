@@ -1,3 +1,3 @@
-# R2P2 developer guide
+# Controller developer guide
 
 Blablabla
