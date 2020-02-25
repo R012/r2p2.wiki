@@ -1,3 +1,0 @@
-# Controller developer guide
-
-Blablabla
