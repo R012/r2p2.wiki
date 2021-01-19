@@ -1,3 +1,7 @@
 # Developer guide
 
-Blablabla
+## Configuration files
+
+## API structure
+
+## Defining new elements
