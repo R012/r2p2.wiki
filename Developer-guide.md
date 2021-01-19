@@ -137,9 +137,15 @@ For a controller to be functional, it must be provided with all required paramet
 }
 ```
 
-Note that examples providing a `waypoints` attribute are supplying the definition of a navigation mesh that can be used for path planning purposes. This parameter is, however, not required unless directly interacting with path planning over a custom navigation mesh, instead of letting the simulator configure it automatically.
+Note that examples providing a `waypoints` attribute are supplying the definition of a navigation mesh that can be used for path planning purposes. This parameter is, however, not required unless directly interacting with path planning over a custom navigation mesh, instead of letting the simulator configure it automatically. The granularity of an automatically generated mesh can be configured using the `grid_size` paramter instead to select the number of divisions on both axes.
 
 ## Creating a new stage
+Creating a new stage requires simply the creation of a new image representing it using any drawing program. It can be stored anywhere, and needs to be stored as either a JPEG or non-transparent PNG image to ensure compatibility. A few rules must be observed while designing it, however, due to how the simulator parses and uses them:
+1. World space is represented as pixel space. As such, image size needs to be considered when attempting to create notably large or small stages. This is required in order to avoid the simulator window overflowing the screen, or being too small to be seen. Bear in mind that the robot or robots need to fit within the stage, and that the radius is expressed in pixels.
+1. Currently, the image is set to a monochrome version of itself to minimize memory usage. Thus, although the usage of colors is advised for those cases where working over a black and white representation would lead to confusion, bear in mind that specific colors will be ignored in favor of their brightness.
+1. Colors represent the difficulty of traversing a given space. Pure white implies no cost, while pure black implies the space is a wall and therefore impassable. The range between them indicates an increasing cost in traversing the pixel, which plays a major role when performing path planning tasks. This cost is not visually represented, with the value instead just being stored internally for the sake facilitating specific calculations.
+
+Additionally, it is advisable to use square canvases when creating stages for use with automatically generated navigation meshes for path planning purposes. This is due to the same number of divisions being applied to both axes.
 
 ## API structure
 
