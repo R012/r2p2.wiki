@@ -55,6 +55,7 @@ Robot files represent the hardware used for the simulation and, as such, are com
 * **generic_cost**: amount of battery drained by performing any action other than those specified earlier. Currently only used by task planning applications.
 * **color**: color with which to represent the robot, expressed as a string. Note that certain colors may not be supported.
 
+The following is an example derived from the `robot.json` provided under the `conf` folder within the simulator's package:
 ```Json
 {
     "id": 0,
