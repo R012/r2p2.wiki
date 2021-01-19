@@ -37,6 +37,44 @@ The following is an example derived from the `scenario-default.json` provided un
 ```
 
 ### Robot files
+Robot files represent the hardware used for the simulation and, as such, are comprised of several required parameters. Although its appearance may be daunting, most parameters are not used if not operating with a task planning controller, or a similar custom controller.
+
+* **id**: Identifier of the robot. It should be unique within the simulation, and is used to tag specific log messages, in order to provide clarity.
+* **x**: Initial position over the horizontal axis, expressed in pixels.
+* **y**: Initial position over the vertical axis, expressed in pixels.
+* **orientation**: Initial orientation angle, expressed in degrees for readibility purposes.
+* **sonar_range**: minimum and maximum distance at which the sonars operate, with both bounds included as part of the range. Expressed as pixels. Note that any obstacles located at a distance outside this range will **not** be detected by the robot.
+* **radius**: radius of the robot.
+* **max_speed**: maximum speed the robot can reach, expressed in pixels per second. Values above this parameter will be reduced to the supplied value.
+* **step**: pixels moved per timestep unit. Only maintained for the sake of legacy compatibility with earlier versions of the provided task planning controller, and likely to be deprecated in the future.
+* **battery**: battery charge, expressed as an arbitrary integer. Currently only used by task planning applications.
+* **charging_rate**: amount of battery recharged per frame while actively charging. Currently only used by task planning applications.
+* **movement_cost**: amount of battery drained per frame while moving. Currently only used by task planning applications.
+* **reading_cost**: amount of battery drained per CO2 reading performed. Currently only used by task planning applications.
+* **picture_cost**: amount of battery drained per picture taken. Currently only used by task planning applications.
+* **generic_cost**: amount of battery drained by performing any action other than those specified earlier. Currently only used by task planning applications.
+* **color**: color with which to represent the robot, expressed as a string. Note that certain colors may not be supported.
+
+```Json
+{
+    "id": 0,
+    "x": 260,
+    "y": 100,
+    "orientation": 0,
+    "sonar_range": [0.5, 25],
+    "radius": 5,
+    "sonars": [0, 45, 70, 290, 315],
+    "max_speed": 50,
+    "step": 10,
+    "battery": 100,
+    "charging_rate": 5,
+    "movement_cost": 0,
+    "reading_cost": 10,
+    "picture_cost": 5,
+    "generic_cost": 0,
+    "color": "blue"
+}
+```
 
 ### Controller files
 
