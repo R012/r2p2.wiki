@@ -4,4 +4,4 @@
 
 ## API structure
 
-## Defining new elements
+## Extending the simulator
