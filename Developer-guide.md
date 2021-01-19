@@ -78,6 +78,66 @@ The following is an example derived from the `robot.json` provided under the `co
 ```
 
 ### Controller files
+Controller files present several different structures, depending on the specify controller. As such, examples for the controllers provided as part of the simulator will be supplied, in order to provide an idea how to create new controllers and files.
+
+At its most basic, a controller file requires a single parameter: a reference to the class that needs to be used to instantiate the controller in question. This class is expressed in the form `file_name.Controller_Name`, with `file_name` being a Python file located under `r2p2/controllers`. The most basic example can be found in the `controller-naive.json` file located under `conf/`:
+```Json
+{
+   "class": "naive_controller.Naive_Controller"
+}
+```
+
+For a controller to be functional, it must be provided with all required parameters. The following examples provide an overview of what these parameters are, as well as legal values for them:
+```Json
+{
+    "class": "telecom_controller.Telecom_Controller"
+}
+
+{
+    "class": "pid_controller.Sequential_PID_Controller",
+    "goal": [[125, 110], [100, 140], [110, 110], [140, 46], [82, 42], [101, 104], [559, 265], [600, 300], [700, 250], [750, 200], [850, 270], [815, 400], [614, 550], [300, 478]],
+    "ap": 8,
+    "ai": 0.015,
+    "ad": 0.02,
+    "lp": 0.4,
+    "li": 0.015,
+    "ld": 0.02
+}
+
+{
+    "class": "pid_controller.path_planning_controller",
+    "grid_size": 30,
+    "waypoints": [[40, 40], [310, 300], [290, 300], 
+                 [195, 200], [200, 100],[375, 407], 
+		 [344, 348], [285, 112], [58, 216], 
+		 [105, 341], [186, 314], [170, 410], 
+		 [46, 410], [167, 340], [296, 257], 
+		 [173, 350], [117, 101], [65, 136],
+		 [77, 296], [129, 344], [163, 345],
+		 [296, 362], [291, 259], [90, 85],
+		 [132, 305], [91, 308]],
+    "algorithm": "A*",
+    "heuristic": "naive",
+    "start": [25, 26],
+    "goal": [12, 12]
+}
+
+{
+    "class": "pddl_executor.PDDL_Executor",
+    "plan_path": "../res/planning.txt"
+}
+
+{
+    "class": "neurocontroller.Neuro_controller",
+    "weights": [0.0, 0.0],
+    "hidden_layer": [10, 7, 4],
+    "activation": "tanh",
+    "time": 20,
+    "evolve": true
+}
+```
+
+Note that examples providing a `waypoints` attribute are supplying the definition of a navigation mesh that can be used for path planning purposes. This parameter is, however, not required unless directly interacting with path planning over a custom navigation mesh, instead of letting the simulator configure it automatically.
 
 ## Creating a new stage
 
