@@ -1,5 +1,3 @@
-# Controller development guide
-
 Explicar cómo hacer otro controlador naive con un una velocidad angular constante.
 
 ## Configuration
