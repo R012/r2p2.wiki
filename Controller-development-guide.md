@@ -1,5 +1,16 @@
 # Controller development guide
 
+## Configuration
+
+Create a new controller configuration file
+
+conf/controller-naive.json
+~~~Python
+{
+	"class": "naive_controller.Naive_Controller"
+}
+~~~
+
 ## Controller API
 
 ~~~Python
